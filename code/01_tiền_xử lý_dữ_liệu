@@ -49,33 +49,33 @@ non_merch_summary <- retail %>%
 print(non_merch_summary, n = Inf)
 
 variable_descriptions <- c(
-  Invoice = "Invoice number used to identify each transaction invoice",
-  StockCode = "Product identification code",
-  Description = "Product description",
-  Quantity = "Number of product units recorded in each purchase line",
-  InvoiceDate = "Date and time of the transaction",
-  Price = "Unit selling price, expressed in British pounds (GBP)",
-  `Customer ID` = "Customer identification code",
-  Country = "Customer's country"
+  Invoice = "Mã hóa đơn giao dịch",
+  StockCode = "Mã định danh sản phẩm",
+  Description = "Mô tả sản phẩm",
+  Quantity = "Số lượng sản phẩm được ghi nhận trong mỗi dòng giao dịch",
+  InvoiceDate = "Ngày và thời gian giao dịch",
+  Price = "Đơn giá bán, tính bằng bảng Anh (GBP)",
+  `Customer ID` = "Mã định danh khách hàng",
+  Country = "Quốc gia của khách hàng"
 )
 
 variable_table <- tibble(
-  Variable = names(retail),
-  Description = unname(variable_descriptions[names(retail)])
+  Biến = names(retail),
+  Mô_tả = unname(variable_descriptions[names(retail)])
 )
 
-cat("\nTable 1. Description of variables in the Online Retail II dataset\n")
+cat("\nBảng 1. Mô tả các biến trong bộ dữ liệu Online Retail II\n")
 print(variable_table, n = Inf, width = Inf)
 
 get_duplicate_groups <- function(data) {
   data %>%
     group_by(across(everything())) %>%
     summarise(
-      Group_Size = n(),
+      Kích_thước_nhóm = n(),
       .groups = "drop"
     ) %>%
-    filter(Group_Size > 1) %>%
-    arrange(desc(Group_Size))
+    filter(Kích_thước_nhóm > 1) %>%
+    arrange(desc(Kích_thước_nhóm))
 }
 
 duplicate_raw_groups <- get_duplicate_groups(retail)
@@ -88,11 +88,11 @@ get_stats <- function(x) {
   x <- x[!is.na(x) & is.finite(x)]
 
   c(
-    Q1 = unname(quantile(x, 0.25)),
-    Median = median(x),
-    Q3 = unname(quantile(x, 0.75)),
-    `99th percentile` = unname(quantile(x, 0.99)),
-    Maximum = max(x)
+    Tứ_phân_vị_1 = unname(quantile(x, 0.25)),
+    Trung_vị = median(x),
+    Tứ_phân_vị_3 = unname(quantile(x, 0.75)),
+    `Phân vị 99%` = unname(quantile(x, 0.99)),
+    Giá_trị_lớn_nhất = max(x)
   )
 }
 
@@ -100,51 +100,51 @@ quantity_stats <- get_stats(transaction_data$Quantity)
 value_stats <- get_stats(transaction_data$Transaction_Value)
 
 descriptive_statistics <- tibble(
-  Variable = c(
-    "Product quantity",
-    "Transaction value"
+  Biến = c(
+    "Số lượng sản phẩm",
+    "Giá trị giao dịch"
   ),
-  Q1 = c(
-    quantity_stats["Q1"],
-    value_stats["Q1"]
+  `Tứ phân vị 1` = c(
+    quantity_stats["Tứ_phân_vị_1"],
+    value_stats["Tứ_phân_vị_1"]
   ),
-  Median = c(
-    quantity_stats["Median"],
-    value_stats["Median"]
+  `Trung vị` = c(
+    quantity_stats["Trung_vị"],
+    value_stats["Trung_vị"]
   ),
-  Q3 = c(
-    quantity_stats["Q3"],
-    value_stats["Q3"]
+  `Tứ phân vị 3` = c(
+    quantity_stats["Tứ_phân_vị_3"],
+    value_stats["Tứ_phân_vị_3"]
   ),
-  `99th percentile` = c(
-    quantity_stats["99th percentile"],
-    value_stats["99th percentile"]
+  `Phân vị 99%` = c(
+    quantity_stats["Phân vị 99%"],
+    value_stats["Phân vị 99%"]
   ),
-  Maximum = c(
-    quantity_stats["Maximum"],
-    value_stats["Maximum"]
+  `Giá trị lớn nhất` = c(
+    quantity_stats["Giá_trị_lớn_nhất"],
+    value_stats["Giá_trị_lớn_nhất"]
   )
 ) %>%
-  mutate(across(-Variable, ~ round(as.numeric(.x), 2)))
+  mutate(across(-Biến, ~ round(as.numeric(.x), 2)))
 
 data_cleaning_summary <- tibble(
-  Metric = c(
-    "Raw transaction lines",
-    "Clean transaction lines",
-    "Unique invoices",
-    "Unique customers",
-    "Unique products",
-    "Missing customer IDs remaining",
-    "Non-positive quantities remaining",
-    "Cancellation lines remaining",
-    "Non-positive prices remaining",
-    "Non-merchandise code lines remaining",
-    "Exact duplicate rows remaining",
-    "Exact duplicate groups remaining",
-    "Rows in duplicate groups remaining",
-    "Maximum quantity in clean data"
+  Chỉ_tiêu = c(
+    "Số dòng giao dịch ban đầu",
+    "Số dòng giao dịch sau làm sạch",
+    "Số hóa đơn không trùng lặp",
+    "Số khách hàng không trùng lặp",
+    "Số sản phẩm không trùng lặp",
+    "Số mã khách hàng bị thiếu còn lại",
+    "Số dòng có số lượng không dương còn lại",
+    "Số dòng hóa đơn hủy còn lại",
+    "Số dòng có đơn giá không dương còn lại",
+    "Số dòng mã hàng không phải hàng hóa còn lại",
+    "Số dòng trùng lặp hoàn toàn còn lại",
+    "Số nhóm dòng trùng lặp hoàn toàn còn lại",
+    "Số dòng thuộc các nhóm trùng lặp còn lại",
+    "Số lượng sản phẩm lớn nhất trong dữ liệu sạch"
   ),
-  Value = c(
+  Giá_trị = c(
     nrow(retail),
     nrow(data_clean),
     n_distinct(data_clean$Invoice),
@@ -157,19 +157,19 @@ data_cleaning_summary <- tibble(
     sum(data_clean$StockCode %in% non_merch_codes, na.rm = TRUE),
     sum(duplicated(data_clean)),
     nrow(duplicate_clean_groups),
-    sum(duplicate_clean_groups$Group_Size),
+    sum(duplicate_clean_groups$Kích_thước_nhóm),
     max(transaction_data$Quantity, na.rm = TRUE)
   )
 )
 
 dataset_overview <- tibble(
-  Metric = c(
-    "Number of transaction lines",
-    "Number of unique invoices",
-    "Number of unique customers",
-    "Number of unique products"
+  Chỉ_tiêu = c(
+    "Số dòng giao dịch",
+    "Số hóa đơn không trùng lặp",
+    "Số khách hàng không trùng lặp",
+    "Số sản phẩm không trùng lặp"
   ),
-  Value = c(
+  Giá_trị = c(
     nrow(data_clean),
     n_distinct(data_clean$Invoice),
     n_distinct(data_clean$`Customer ID`),
@@ -177,13 +177,13 @@ dataset_overview <- tibble(
   )
 )
 
-cat("\nData cleaning summary\n")
+cat("\nBảng tổng hợp quá trình làm sạch dữ liệu\n")
 print(data_cleaning_summary, n = Inf)
 
-cat("\nTable 2. Descriptive statistics of product quantity and transaction value per transaction line\n")
+cat("\nBảng 2. Thống kê mô tả số lượng sản phẩm và giá trị giao dịch trên mỗi dòng giao dịch\n")
 print(descriptive_statistics, n = Inf)
 
-cat("\nTable 3. Overview of the preprocessed dataset\n")
+cat("\nBảng 3. Tổng quan bộ dữ liệu sau tiền xử lý\n")
 print(dataset_overview, n = Inf)
 
 cancellation_invoices <- retail %>%
@@ -207,8 +207,8 @@ cancellation_matching <- cancellation_invoices %>%
   mutate(
     Result = ifelse(
       is.na(Match),
-      "No matching original invoice",
-      "Matching invoice found"
+      "Không tìm thấy hóa đơn gốc tương ứng",
+      "Tìm thấy hóa đơn gốc tương ứng"
     ),
     Purchase_Invoice = ifelse(
       is.na(Match),
@@ -217,56 +217,56 @@ cancellation_matching <- cancellation_invoices %>%
     )
   ) %>%
   select(
-    Purchase_Invoice,
-    Cancellation_Invoice = Invoice,
-    Result
+    Hóa_đơn_mua_hàng = Purchase_Invoice,
+    Hóa_đơn_hủy = Invoice,
+    Kết_quả = Result
   )
 
-cat("\nCancellation and original invoice matching results\n")
+cat("\nKết quả đối chiếu hóa đơn hủy và hóa đơn gốc\n")
 
-if (any(cancellation_matching$Result == "Matching invoice found")) {
-  cat("Matching original and cancellation invoice pairs were found.\n")
+if (any(cancellation_matching$Kết_quả == "Tìm thấy hóa đơn gốc tương ứng")) {
+  cat("Đã tìm thấy các cặp hóa đơn mua hàng gốc và hóa đơn hủy tương ứng.\n")
   cat(
-    "Number of matched pairs:",
-    sum(cancellation_matching$Result == "Matching invoice found"),
+    "Số cặp hóa đơn khớp:",
+    sum(cancellation_matching$Kết_quả == "Tìm thấy hóa đơn gốc tương ứng"),
     "\n"
   )
 } else {
-  cat("No matching original and cancellation invoice pairs were found.\n")
+  cat("Không tìm thấy cặp hóa đơn mua hàng gốc và hóa đơn hủy tương ứng.\n")
 }
 
 write.csv(
   variable_table,
-  here("results", "table_1_variable_description.csv"),
+  here("results", "bang_1_mo_ta_cac_bien.csv"),
   row.names = FALSE
 )
 
 write.csv(
   non_merch_summary,
-  here("results", "non_merch_summary.csv"),
+  here("results", "tong_hop_ma_hang_khong_phai_hang_hoa.csv"),
   row.names = FALSE
 )
 
 write.csv(
   descriptive_statistics,
-  here("results", "table_2_descriptive_statistics.csv"),
+  here("results", "bang_2_thong_ke_mo_ta.csv"),
   row.names = FALSE
 )
 
 write.csv(
   data_cleaning_summary,
-  here("results", "data_cleaning_summary.csv"),
+  here("results", "bang_tong_hop_lam_sach_du_lieu.csv"),
   row.names = FALSE
 )
 
 write.csv(
   dataset_overview,
-  here("results", "table_3_dataset_overview.csv"),
+  here("results", "bang_3_tong_quan_bo_du_lieu.csv"),
   row.names = FALSE
 )
 
 write.csv(
   cancellation_matching,
-  here("results", "cancellation_matching.csv"),
+  here("results", "doi_chieu_hoa_don_huy.csv"),
   row.names = FALSE
 )
