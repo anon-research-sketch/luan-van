@@ -8,12 +8,12 @@ source_data_name <- ""
 
 if (source_data_name != "") {
   if (!exists(source_data_name, envir = .GlobalEnv)) {
-    stop("Source data frame not found.")
+    stop("Không tìm thấy bảng dữ liệu nguồn.")
   }
   source_data <- get(source_data_name, envir = .GlobalEnv)
 } else {
   candidate_names <- ls(envir = .GlobalEnv)
-  
+
   candidate_names <- candidate_names[
     vapply(candidate_names, function(x) {
       obj <- get(x, envir = .GlobalEnv)
@@ -21,17 +21,17 @@ if (source_data_name != "") {
         all(c("StockCode", "Description") %in% names(obj))
     }, logical(1))
   ]
-  
+
   if (length(candidate_names) == 0) {
-    stop("No data frame containing StockCode and Description was found.")
+    stop("Không tìm thấy bảng dữ liệu chứa StockCode và Description.")
   }
-  
+
   source_data <- get(candidate_names[1], envir = .GlobalEnv)
-  message("Using data frame: ", candidate_names[1])
+  message("Đang sử dụng bảng dữ liệu: ", candidate_names[1])
 }
 
 if (!all(c("StockCode", "Description") %in% names(source_data))) {
-  stop("The source data must contain StockCode and Description.")
+  stop("Bảng dữ liệu nguồn phải chứa StockCode và Description.")
 }
 
 stockcode_data <- source_data %>%
@@ -47,7 +47,7 @@ stockcode_data <- source_data %>%
   distinct(StockCode, .keep_all = TRUE)
 
 category_list <- list(
-  "Office Supplies" = c(
+  "Văn phòng phẩm" = c(
   "12 PENCIL SMALL TUBE WOODLAND",
   "LIPSTICK PEN RED",
   "LIPSTICK PEN BABY PINK",
@@ -2166,7 +2166,7 @@ category_list <- list(
   "SCISSORS"
 ),
   
-  "Toys & Games" = c(
+  "Đồ chơi và trò chơi" = c(
   "PINK FLOWER FABRIC PONY",
   "CREAM AND PINK FLOWERS PONY",
   "VINTAGE TIN SEASIDE BUCKET",
@@ -2287,7 +2287,7 @@ category_list <- list(
   "MINI JIGSAW"
 ),
   
-  "Apparel & Accessories" = c(
+  "Quần áo và phụ kiện" = c(
   "FAIRY CAKE DESIGN UMBRELLA",
   "VINTAGE BEAD PINK SCARF",
   "ASSTD DESIGN BUBBLE GUM RING",
@@ -2418,7 +2418,7 @@ category_list <- list(
   "DOGGY RUBBER"
 ),
   
-  "Health & Beauty" = c(
+  "Sức khỏe và làm đẹp" = c(
   "PLASTERS IN TIN SPACEBOY",
   "PLASTERS IN TIN SKULLS",
   "PLASTERS IN TIN WOODLAND ANIMALS",
@@ -2459,7 +2459,7 @@ category_list <- list(
   "S/3 RABBIT FLOWER/EGG/CARROT ROPE"
 ),
   
-  "Electronics" = c(
+  "Thiết bị điện tử" = c(
   "PHONE CHAR",
   "PHONE CHARM",
   "RETRO RADIO",
@@ -2467,7 +2467,7 @@ category_list <- list(
   "BOOM BOX SPEAKER"
 ),
   
-  "Hardware" = c(
+  "Thiết bị và dụng cụ cơ khí" = c(
   "VINTAGE 2 METER FOLDING RULER",
   "ASS FLORAL PRINT TAPE MEASURE",
   "ENGLISH ROSE TAPE MEASURE",
@@ -2491,7 +2491,7 @@ category_list <- list(
   "WIRELESS DOORBELL"
 ),
   
-  "Luggage & Bags" = c(
+  "Hành lý và túi xách" = c(
   "RED PURSE WITH PINK HEART",
   "BROCADE PURSE,SMALL ARCH BUTTON",
   "ASSORTED TUTTI FRUTTI KEYRING",
@@ -2570,7 +2570,7 @@ category_list <- list(
   "BUM BAG"
 ),
   
-  "Furniture" = c(
+  "Đồ nội thất" = c(
   "CHEST 7 DRAWER MA CAMPAGNE",
   "CUPBOARD 3 DRAWER MA CAMPAGNE",
   "RUSTIC WOODEN CABINET, GLASS DOORS",
@@ -2620,13 +2620,13 @@ category_list <- list(
   "SWEETHEART TABLE"
 ),
   
-  "Baby & Toddler" = c(
+  "Sản phẩm dành cho trẻ sơ sinh và trẻ nhỏ" = c(
   "PADDED MOBILE",
   "SOFT MOBILE",
   "BABY BIB"
 ),
   
-  "Sporting Goods" = c(
+  "Dụng cụ thể thao" = c(
     "STRIPE HAMMOCK",
     "SUNSET CHECK HAMMOCK",
     "CROQUET SET",
@@ -2638,8 +2638,6 @@ category_list <- list(
     "WOODEN SKITTLES IN COTTON BAG"
   )
 )
-
-
 
 category_keywords <- enframe(
   category_list,
@@ -2721,11 +2719,11 @@ category_summary <- category_keywords %>%
 
 classification_summary <- tibble(
   Metric = c(
-    "Total unique StockCodes",
-    "StockCodes matching at least one category",
-    "StockCodes not matching any category",
-    "StockCodes matching multiple categories",
-    "Number of product categories"
+    "Tổng số mã sản phẩm duy nhất",
+    "Số mã sản phẩm khớp với ít nhất một danh mục",
+    "Số mã sản phẩm không khớp với danh mục nào",
+    "Số mã sản phẩm khớp với nhiều danh mục",
+    "Số lượng danh mục sản phẩm"
   ),
   Count = c(
     n_distinct(stockcode_data$StockCode),
@@ -2762,42 +2760,42 @@ data_clean <- data_clean %>%
   mutate(StockCode = str_trim(as.character(StockCode))) %>%
   left_join(product_category_lookup, by = "StockCode")
 
-cat("\nProduct classification summary\n")
+cat("\nTóm tắt phân loại sản phẩm\n")
 print(classification_summary, n = Inf)
 
-cat("\nProducts assigned to a single category\n")
+cat("\nCác sản phẩm được phân vào một danh mục duy nhất\n")
 print(single_category_products, n = Inf)
 
-cat("\nProducts matching multiple categories\n")
+cat("\nCác sản phẩm khớp với nhiều danh mục\n")
 print(stockcode_multiple_categories, n = Inf)
 
-cat("\nUnclassified products\n")
+cat("\nCác sản phẩm chưa được phân loại\n")
 print(stockcode_unmatched, n = Inf)
 
-cat("\nTable 4. Number of product codes by category\n")
+cat("\nBảng 4. Số lượng mã sản phẩm theo danh mục\n")
 print(products_by_category, n = Inf)
 
 
 write.csv(
   classification_summary,
-  "results/classification_summary.csv",
+  "results/tong_hop_phan_loai_san_pham.csv",
   row.names = FALSE
 )
 
 write.csv(
   category_summary,
-  "results/category_summary.csv",
+  "results/tong_hop_danh_muc_san_pham.csv",
   row.names = FALSE
 )
 
 write.csv(
   products_by_category,
-  "results/table_4_products_by_category.csv",
+  "results/bang_4_so_luong_ma_san_pham_theo_danh_muc.csv",
   row.names = FALSE
 )
 
 write.csv(
   data_clean,
-  "results/data_clean.csv",
+  "results/du_lieu_sau_lam_sach.csv",
   row.names = FALSE
 )
