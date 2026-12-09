@@ -214,3 +214,14 @@ ggsave(
   device = svglite::svglite,
   bg = "white"
 )
+
+png(
+  filename = "hinh_ve/Hình_1.png",
+  width = 1800,
+  height = 1200,
+  res = 300
+)
+
+print(behavioral_indicator_distributions)
+
+dev.off()
