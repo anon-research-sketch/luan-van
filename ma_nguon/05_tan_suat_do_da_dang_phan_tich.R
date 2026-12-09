@@ -113,7 +113,7 @@ quadratic_model_estimation <- data.frame(
     "Hệ số của thành phần tuyến tính (β₁)",
     "Hệ số của thành phần bậc hai (β₂)",
     "Hệ số xác định R² của mô hình",
-    "Độ lệch chuẩn phần dư (SD)"
+    "Độ lệch chuẩn phần dư"
   ),
   Result = c(
     format(nrow(analysis_data), big.mark = ",", scientific = FALSE),
