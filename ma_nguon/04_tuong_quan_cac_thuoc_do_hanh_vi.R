@@ -49,7 +49,7 @@ print(behavioral_indicator_correlations, n = Inf)
 
 write.csv(
   behavioral_indicator_correlations,
-  "results/bang_7_he_so_tuong_quan_cac_thuoc_do_hanh_vi.csv",
+  "ket_qua/bang_7_he_so_tuong_quan_cac_thuoc_do_hanh_vi.csv",
   row.names = FALSE
 )
 
