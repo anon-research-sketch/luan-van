@@ -237,36 +237,36 @@ if (any(cancellation_matching$Kết_quả == "Tìm thấy hóa đơn gốc tươ
 
 write.csv(
   variable_table,
-  here("results", "bang_1_mo_ta_cac_bien.csv"),
+  here("ket_qua", "bang_1_mo_ta_cac_bien.csv"),
   row.names = FALSE
 )
 
 write.csv(
   non_merch_summary,
-  here("results", "tong_hop_ma_hang_khong_phai_hang_hoa.csv"),
+  here("ket_qua", "tong_hop_ma_hang_khong_phai_hang_hoa.csv"),
   row.names = FALSE
 )
 
 write.csv(
   descriptive_statistics,
-  here("results", "bang_2_thong_ke_mo_ta.csv"),
+  here("ket_qua", "bang_2_thong_ke_mo_ta.csv"),
   row.names = FALSE
 )
 
 write.csv(
   data_cleaning_summary,
-  here("results", "bang_tong_hop_lam_sach_du_lieu.csv"),
+  here("ket_qua", "bang_tong_hop_lam_sach_du_lieu.csv"),
   row.names = FALSE
 )
 
 write.csv(
   dataset_overview,
-  here("results", "bang_3_tong_quan_bo_du_lieu.csv"),
+  here("ket_qua", "bang_3_tong_quan_bo_du_lieu.csv"),
   row.names = FALSE
 )
 
 write.csv(
   cancellation_matching,
-  here("results", "doi_chieu_hoa_don_huy.csv"),
+  here("ket_qua", "doi_chieu_hoa_don_huy.csv"),
   row.names = FALSE
 )
