@@ -222,7 +222,7 @@ ggsave(
 )
 
 png(
-  filename = here("hinh_ve", "Hình_1.png"),
+  filename = here("hinh_ve", "Hinh_1.png"),
   width = 1800,
   height = 1200,
   res = 300
