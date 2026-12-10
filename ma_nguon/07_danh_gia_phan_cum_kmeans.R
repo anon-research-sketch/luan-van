@@ -391,7 +391,7 @@ cat(
 )
 
 names(cluster_stability_table) <- c(
-  "Phân khúc",
+  "Cụm",
   "Chỉ số Jaccard trung bình"
 )
 
