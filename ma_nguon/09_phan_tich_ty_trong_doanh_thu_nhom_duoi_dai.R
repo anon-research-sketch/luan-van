@@ -268,14 +268,12 @@ print(
 
 write.csv(
   table12,
-  "results/bang_12_ty_trong_doanh_thu_nhom_duoi_dai.csv",
-  row.names = FALSE,
-  fileEncoding = "UTF-8"
+  here("ket_qua", "bang_12_ty_trong_doanh_thu_nhom_duoi_dai.csv"),
+  row.names = FALSE
 )
 
 write.csv(
   table13,
-  "results/bang_13_ket_qua_tuong_quan_spearman.csv",
-  row.names = FALSE,
-  fileEncoding = "UTF-8"
+  here("ket_qua", "bang_13_ket_qua_tuong_quan_spearman.csv"),
+  row.names = FALSE
 )
