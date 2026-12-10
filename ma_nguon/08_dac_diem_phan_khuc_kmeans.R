@@ -118,7 +118,6 @@ print(
 
 write.csv(
   cluster_fde_summary,
-  "results/bang_11_dac_diem_phan_khuc_khach_hang.csv",
-  row.names = FALSE,
-  fileEncoding = "UTF-8"
+  here("ket_qua", "bang_11_dac_diem_phan_khuc_khach_hang.csv"),
+  row.names = FALSE
 )
