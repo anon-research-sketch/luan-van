@@ -174,7 +174,7 @@ table_s4 <- bind_rows(
   )
 )
 
-cat("\nBảng S4. So sánh đặc điểm các phân khúc giữa phương pháp Z-score và chuẩn hóa bền vững\n")
+cat("\nBảng PL2.1. So sánh đặc điểm các phân khúc giữa phương pháp Z-score và chuẩn hóa bền vững\n")
 
 print(
   as.data.frame(table_s4),
@@ -354,7 +354,7 @@ table_s5 <- data.frame(
     )
   )
 
-cat("\nBảng S5. Mức độ tương đồng trong phân bổ khách hàng vào các phân khúc giữa phương pháp Z-score và chuẩn hóa bền vững\n")
+cat("\nBảng PL2.2 Mức độ tương đồng trong phân bổ khách hàng vào các phân khúc giữa phương pháp Z-score và chuẩn hóa bền vững\n")
 
 print(
   as.data.frame(table_s5),
@@ -369,13 +369,13 @@ write.csv(
 
 write.csv(
   optimal_matching,
-  here("ket_qua", "bang_pl2.2_ghep_cap_phan_khuc_toi_uu.csv"),
+  here("ket_qua", "ghep_cap_phan_khuc_toi_uu_ Z-score_chuan_hoa_ben_vung.csv"),
   row.names = FALSE
 )
 
 write.csv(
   table_s5,
-  here("ket_qua", "bang_pl2.3_do_tuong_dong_phan_khuc_theo_phuong_phap_chuan_hoa.csv"),
+  here("ket_qua", "bang_pl2.2_do_tuong_dong_phan_khuc_theo_phuong_phap_chuan_hoa.csv"),
   row.names = FALSE
 )
 
