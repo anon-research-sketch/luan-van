@@ -124,17 +124,13 @@ Thực hiện theo hướng dẫn trong [`du_lieu/README.md`](https://github.com
 
 ### 3. Mở project trong RStudio
 
-Mở repository dưới dạng một R project.
-
-Nếu repository có chứa tệp `.Rproj`, hãy mở trực tiếp tệp đó trong RStudio.
-
-Ngoài ra, trong RStudio, chọn:
+Trong RStudio, chọn:
 
 **File → New Project → Existing Directory → Browse**
 
-Sau đó, chọn thư mục repository `luan-van` đã được giải nén.
+Sau đó, chọn thư mục repository `luan-van` đã được giải nén và nhấn **Create Project**.
 
-Việc mở repository dưới dạng một R project đảm bảo các đường dẫn tương đối được xử lý bởi `here()` xác định đúng thư mục gốc của project.
+Việc mở repository dưới dạng một R Project giúp hàm `here()` xác định đúng thư mục gốc của project, đảm bảo các đường dẫn tương đối trong mã nguồn được xử lý chính xác.
 
 ### 4. Thực hiện phân tích
 
