@@ -64,7 +64,7 @@ variable_table <- tibble(
   Mô_tả = unname(variable_descriptions[names(retail)])
 )
 
-cat("\nBảng 1. Mô tả các biến trong bộ dữ liệu Online Retail II\n")
+cat("\nBảng 2.1. Mô tả các biến trong bộ dữ liệu Online Retail II\n")
 print(variable_table, n = Inf, width = Inf)
 
 get_duplicate_groups <- function(data) {
@@ -180,10 +180,10 @@ dataset_overview <- tibble(
 cat("\nBảng tổng hợp quá trình làm sạch dữ liệu\n")
 print(data_cleaning_summary, n = Inf)
 
-cat("\nBảng 2. Thống kê mô tả số lượng sản phẩm và giá trị giao dịch trên mỗi dòng giao dịch\n")
+cat("\nBảng 3.1. Thống kê mô tả số lượng sản phẩm và giá trị giao dịch trên mỗi dòng giao dịch\n")
 print(descriptive_statistics, n = Inf)
 
-cat("\nBảng 3. Tổng quan bộ dữ liệu sau tiền xử lý\n")
+cat("\nBảng 3.2. Tổng quan bộ dữ liệu sau tiền xử lý\n")
 print(dataset_overview, n = Inf)
 
 cancellation_invoices <- retail %>%
@@ -237,7 +237,7 @@ if (any(cancellation_matching$Kết_quả == "Tìm thấy hóa đơn gốc tươ
 
 write.csv(
   variable_table,
-  here("ket_qua", "bang_1_mo_ta_cac_bien.csv"),
+  here("ket_qua", "bang_2.1_mo_ta_cac_bien.csv"),
   row.names = FALSE
 )
 
@@ -249,7 +249,7 @@ write.csv(
 
 write.csv(
   descriptive_statistics,
-  here("ket_qua", "bang_2_thong_ke_mo_ta.csv"),
+  here("ket_qua", "bang_3.1_thong_ke_mo_ta.csv"),
   row.names = FALSE
 )
 
@@ -261,7 +261,7 @@ write.csv(
 
 write.csv(
   dataset_overview,
-  here("ket_qua", "bang_3_tong_quan_bo_du_lieu.csv"),
+  here("ket_qua", "bang_3.2_tong_quan_bo_du_lieu.csv"),
   row.names = FALSE
 )
 
