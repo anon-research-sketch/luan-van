@@ -2773,7 +2773,7 @@ print(stockcode_multiple_categories, n = Inf)
 cat("\nCác sản phẩm chưa được phân loại\n")
 print(stockcode_unmatched, n = Inf)
 
-cat("\nBảng 4. Số lượng mã sản phẩm theo danh mục\n")
+cat("\nBảng 3.3 Số lượng mã sản phẩm theo danh mục\n")
 print(products_by_category, n = Inf)
 
 write.csv(
@@ -2790,7 +2790,7 @@ write.csv(
 
 write.csv(
   products_by_category,
-  here("ket_qua", "bang_4_so_luong_ma_san_pham_theo_danh_muc.csv"),
+  here("ket_qua", "bang_3.3_so_luong_ma_san_pham_theo_danh_muc.csv"),
   row.names = FALSE
 )
 
