@@ -310,24 +310,24 @@ print(
 
 write.csv(
   table_s6,
-  "results/bang_s6_so_sanh_dac_diem_phan_khuc_kmeans_pam.csv",
+  here("ket_qua", "bang_s6_so_sanh_dac_diem_phan_khuc_kmeans_pam.csv"),
   row.names = FALSE
 )
 
 write.csv(
   optimal_matching,
-  "results/bang_s7_ghep_cap_phan_khuc_kmeans_pam_toi_uu.csv",
+  here("ket_qua", "bang_s7_ghep_cap_phan_khuc_kmeans_pam_toi_uu.csv"),
   row.names = FALSE
 )
 
 write.csv(
   table_s7,
-  "results/bang_s8_do_tuong_dong_phan_khuc_kmeans_pam.csv",
+  here("ket_qua", "bang_s8_do_tuong_dong_phan_khuc_kmeans_pam.csv"),
   row.names = FALSE
 )
 
 write.csv(
   as.data.frame(jaccard_matrix),
-  "results/ma_tran_do_tuong_dong_jaccard_kmeans_pam.csv",
+  here("ket_qua", "ma_tran_do_tuong_dong_jaccard_kmeans_pam.csv"),
   row.names = TRUE
 )
