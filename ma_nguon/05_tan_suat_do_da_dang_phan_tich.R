@@ -141,12 +141,12 @@ model_comparison_and_estimation <- bind_rows(
   quadratic_model_estimation
 )
 
-cat("\nBảng 8. Kết quả so sánh mô hình và ước lượng mô hình hồi quy được lựa chọn\n\n")
+cat("\nBảng 3.6 Kết quả so sánh mô hình và ước lượng mô hình hồi quy được lựa chọn\n\n")
 
 print(model_comparison_and_estimation, row.names = FALSE, right = FALSE)
 
 write.csv(
   model_comparison_and_estimation,
-  here("ket_qua", "bang_8_phan_tich_tan_suat_do_da_dang.csv"),
+  here("ket_qua", "bang_3.6_phan_tich_tan_suat_do_da_dang.csv"),
   row.names = FALSE
 )
