@@ -1,3 +1,4 @@
+```r
 library(dplyr)
 
 category_popularity_p1 <- p1 %>%
@@ -246,7 +247,7 @@ table13 <- correlation_results %>%
     across(everything(), as.character)
   )
 
-cat("\nBẢNG 3.11  Hệ số tương quan Spearman giữa các chỉ số phân khúc khách hàng trong giai đoạn 1 và tỷ trọng doanh thu từ các danh mục sản phẩm thuộc nhóm đuôi dài trong giai đoạn 2\n\n")
+cat("\nBẢNG 3.11  Hệ số tương quan Spearman giữa các chỉ số hành vi của các cụm khách hàng trong giai đoạn 1 và tỷ trọng doanh thu từ các danh mục sản phẩm thuộc nhóm đuôi dài trong giai đoạn 2\n\n")
 
 table13_print <- as.data.frame(table13)
 
@@ -277,3 +278,4 @@ write.csv(
   here("ket_qua", "bang_3.11_ket_qua_tuong_quan_spearman.csv"),
   row.names = FALSE
 )
+```
