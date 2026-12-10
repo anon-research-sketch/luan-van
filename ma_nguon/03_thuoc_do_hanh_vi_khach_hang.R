@@ -2,6 +2,7 @@ library(dplyr)
 library(ggplot2)
 library(patchwork)
 library(here)
+library(svglite)
 
 customer_frequency_diversity <- data_clean %>%
   group_by(`Customer ID`) %>%
@@ -86,14 +87,14 @@ behavioral_indicator_summary[, 3:9] <- round(
   2
 )
 
-cat("\nBảng 5. Thống kê mô tả các thước đo hành vi\n")
+cat("\nBảng 3.4 Thống kê mô tả các thước đo hành vi\n")
 
 print(behavioral_indicator_summary, row.names = FALSE)
 
 
 write.csv(
   behavioral_indicator_summary,
-  here("ket_qua", "bang_5_thong_ke_mo_ta_thuoc_do_hanh_vi.csv"),
+  here("ket_qua", "bang_3.4_thong_ke_mo_ta_thuoc_do_hanh_vi.csv"),
   row.names = FALSE
 )
 
