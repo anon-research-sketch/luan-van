@@ -129,7 +129,7 @@ table_s6 <- bind_rows(
   )
 )
 
-cat("\nBảng S6. So sánh đặc điểm các phân khúc giữa phương pháp K-means và PAM\n")
+cat("\nBảng Pl2.3 So sánh đặc điểm các phân khúc giữa phương pháp K-means và PAM\n")
 
 print(
   as.data.frame(table_s6),
@@ -301,7 +301,7 @@ table_s7 <- data.frame(
     )
   )
 
-cat("\nBảng S7. Mức độ tương đồng trong phân bổ khách hàng vào các phân khúc giữa phương pháp K-means và PAM\n")
+cat("\nBảng PL2.4 Mức độ tương đồng trong phân bổ khách hàng vào các phân khúc giữa phương pháp K-means và PAM\n")
 
 print(
   as.data.frame(table_s7),
@@ -310,19 +310,19 @@ print(
 
 write.csv(
   table_s6,
-  here("ket_qua", "bang_s6_so_sanh_dac_diem_phan_khuc_kmeans_pam.csv"),
+  here("ket_qua", "bang_pl2.3_so_sanh_dac_diem_phan_khuc_kmeans_pam.csv"),
   row.names = FALSE
 )
 
 write.csv(
   optimal_matching,
-  here("ket_qua", "bang_s7_ghep_cap_phan_khuc_kmeans_pam_toi_uu.csv"),
+  here("ket_qua", "ghep_cap_phan_khuc_kmeans_pam_toi_uu.csv"),
   row.names = FALSE
 )
 
 write.csv(
   table_s7,
-  here("ket_qua", "bang_s8_do_tuong_dong_phan_khuc_kmeans_pam.csv"),
+  here("ket_qua", "bang_pl2.4_do_tuong_dong_phan_khuc_kmeans_pam.csv"),
   row.names = FALSE
 )
 
