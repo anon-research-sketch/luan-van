@@ -1,8 +1,7 @@
 library(dplyr)
-
 library(ggplot2)
-
 library(patchwork)
+library(here)
 
 customer_frequency_diversity <- data_clean %>%
   group_by(`Customer ID`) %>%
@@ -91,9 +90,10 @@ cat("\nBảng 5. Thống kê mô tả các thước đo hành vi\n")
 
 print(behavioral_indicator_summary, row.names = FALSE)
 
+
 write.csv(
   behavioral_indicator_summary,
-  "ket_qua/bang_5_thong_ke_mo_ta_thuoc_do_hanh_vi.csv",
+  here("ket_qua", "bang_5_thong_ke_mo_ta_thuoc_do_hanh_vi.csv"),
   row.names = FALSE
 )
 
@@ -222,7 +222,7 @@ ggsave(
 )
 
 png(
-  filename = "hinh_ve/Hình_1.png",
+  filename = here("hinh_ve", "Hình_1.png"),
   width = 1800,
   height = 1200,
   res = 300
