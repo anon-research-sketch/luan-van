@@ -214,7 +214,7 @@ behavioral_indicator_distributions
 
 ggsave(
   filename = here("hinh_ve", "Hinh_3.1.svg"),
-  plot = combined_figure,
+  plot = behavioral_indicator_distributions,
   width = 12,
   height = 5,
   units = "in",
