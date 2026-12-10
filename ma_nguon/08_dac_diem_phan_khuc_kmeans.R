@@ -67,7 +67,7 @@ clustering_data <- clustering_data %>%
   mutate(
     Cluster = factor(
       New_Cluster,
-      levels = paste0("Phân khúc ", 1:4)
+      levels = paste0("Cụm", 1:4)
     )
   ) %>%
   select(-New_Cluster)
