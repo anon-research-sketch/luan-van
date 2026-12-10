@@ -7,6 +7,7 @@ library(ggplot2)
 library(patchwork)
 library(svglite)
 library(cowplot)
+library(here)
 
 set.seed(123)
 
@@ -551,7 +552,7 @@ ggsave(
 )
 
 png(
-  filename = "figures/Hinh_2.png",
+  filename = here("hinh_ve", "Hinh_2.png"),
   width = 1800,
   height = 1200,
   res = 300
@@ -571,16 +572,14 @@ names(clustering_evaluation_table) <- c(
 
 write.csv(
   clustering_evaluation_table,
-  "results/bang_10_danh_gia_phan_cum.csv",
-  row.names = FALSE,
-  fileEncoding = "UTF-8"
+  here("ket_qua", "bang_10_danh_gia_phan_cum.csv"),
+  row.names = FALSE
 )
 
 write.csv(
   cluster_stability_table,
-  "results/bang_11_do_on_dinh_phan_cum.csv",
-  row.names = FALSE,
-  fileEncoding = "UTF-8"
+  here("ket_qua", "bang_11_do_on_dinh_phan_cum.csv"),
+  row.names = FALSE
 )
 
 print(combined_figure)
