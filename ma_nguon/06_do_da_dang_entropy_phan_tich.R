@@ -196,6 +196,6 @@ print(
 
 write.csv(
   diversity_entropy_analysis,
-  "ket_qua/bang_9_phan_tich_do_da_dang_entropy.csv",
+  here("ket_qua", "bang_9_phan_tich_do_da_dang_entropy.csv"),
   row.names = FALSE
 )
