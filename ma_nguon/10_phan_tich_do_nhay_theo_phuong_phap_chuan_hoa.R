@@ -78,7 +78,7 @@ run_clustering <- function(scaling_method) {
     ) %>%
     arrange(desc(Mean_Log_Frequency)) %>%
     mutate(
-      New_Cluster = paste0("Phân khúc ", row_number())
+      New_Cluster = paste0("Cụm ", row_number())
     )
 
   model_membership <- model_membership %>%
@@ -90,7 +90,7 @@ run_clustering <- function(scaling_method) {
     mutate(
       Cluster = factor(
         New_Cluster,
-        levels = paste0("Cụm", 1:4)
+        levels = paste0("Cụm ", 1:4)
       )
     ) %>%
     select(-New_Cluster)
@@ -174,7 +174,7 @@ table_s4 <- bind_rows(
   )
 )
 
-cat("\nBảng PL2.1. So sánh đặc điểm các phân khúc giữa phương pháp Z-score và chuẩn hóa bền vững\n")
+cat("\nBảng PL2.1. So sánh đặc điểm các cụm giữa phương pháp Z-score và chuẩn hóa bền vững\n")
 
 print(
   as.data.frame(table_s4),
@@ -249,7 +249,7 @@ membership_comparison <- zscore_membership %>%
   )
 
 cluster_labels <- paste0(
-  "Cụm",
+  "Cụm ",
   1:4
 )
 
@@ -323,12 +323,12 @@ matched_jaccard <- jaccard_matrix[
 ]
 
 optimal_matching <- data.frame(
-  `Phân khúc theo Z-score` = cluster_labels,
-  `Phân khúc tương ứng theo chuẩn hóa bền vững` = cluster_labels[best_matching],
+  `Cụm theo Z-score` = cluster_labels,
+  `Cụm tương ứng theo chuẩn hóa bền vững` = cluster_labels[best_matching],
   check.names = FALSE
 )
 
-cat("\nKết quả ghép cặp phân khúc tối ưu theo nguyên tắc một-một:\n")
+cat("\nKết quả ghép cặp cụm tối ưu theo nguyên tắc một-một:\n")
 
 print(
   optimal_matching,
@@ -354,7 +354,7 @@ table_s5 <- data.frame(
     )
   )
 
-cat("\nBảng PL2.2 Mức độ tương đồng trong phân bổ khách hàng vào các phân khúc giữa phương pháp Z-score và chuẩn hóa bền vững\n")
+cat("\nBảng PL2.2 Mức độ tương đồng trong phân bổ khách hàng vào các cụm giữa phương pháp Z-score và chuẩn hóa bền vững\n")
 
 print(
   as.data.frame(table_s5),
