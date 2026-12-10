@@ -271,14 +271,13 @@ optimal_matching <- data.frame(
 
 cat("\nKết quả ghép cặp cụm tối ưu:\n")
 
+optimal_matching$`Độ tương đồng Jaccard` <- round(
+  optimal_matching$`Độ tương đồng Jaccard`,
+  3
+)
+
 print(
-  optimal_matching %>%
-    mutate(
-      `Độ tương đồng Jaccard` = round(
-        `Độ tương đồng Jaccard`,
-        3
-      )
-    ),
+  optimal_matching,
   row.names = FALSE
 )
 
