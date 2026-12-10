@@ -387,7 +387,7 @@ cluster_stability_table <- data.frame(
 )
 
 cat(
-  "\nBảng 10. Độ ổn định của phương án phân cụm K-means gồm bốn phân khúc dựa trên chỉ số tương đồng Jaccard trung bình qua phương pháp bootstrap\n\n"
+  "\nBảng 3.8 Độ ổn định của phương án phân cụm K-means gồm bốn phân khúc dựa trên chỉ số tương đồng Jaccard trung bình qua phương pháp bootstrap\n\n"
 )
 
 names(cluster_stability_table) <- c(
@@ -542,7 +542,7 @@ combined_figure <- (
   )
 
 ggsave(
-  filename = here("hinh_ve", "Hinh_2.svg"),
+  filename = here("hinh_ve", "Hinh_3.2.svg"),
   plot = combined_figure,
   width = 12,
   height = 5,
@@ -552,7 +552,7 @@ ggsave(
 )
 
 png(
-  filename = here("hinh_ve", "Hinh_2.png"),
+  filename = here("hinh_ve", "Hinh_3.2.png"),
   width = 1800,
   height = 1200,
   res = 300
@@ -564,7 +564,7 @@ dev.off()
 
 names(clustering_evaluation_table) <- c(
   "Số phân khúc (K)",
-  "Tổng bình phương khoảng cách trong phân khúc (WCSS)",
+  "Tổng bình phương khoảng cách trong phân khúc",
   "Độ rộng hình bóng trung bình",
   "Chỉ số Calinski-Harabasz",
   "Chỉ số Davies-Bouldin"
@@ -572,13 +572,13 @@ names(clustering_evaluation_table) <- c(
 
 write.csv(
   clustering_evaluation_table,
-  here("ket_qua", "bang_10_danh_gia_phan_cum.csv"),
+  here("ket_qua", "danh_gia_phan_cum.csv"),
   row.names = FALSE
 )
 
 write.csv(
   cluster_stability_table,
-  here("ket_qua", "bang_11_do_on_dinh_phan_cum.csv"),
+  here("ket_qua", "bang_3.8_do_on_dinh_phan_cum.csv"),
   row.names = FALSE
 )
 
