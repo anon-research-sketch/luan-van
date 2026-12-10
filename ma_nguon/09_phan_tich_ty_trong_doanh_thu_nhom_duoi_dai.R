@@ -1,4 +1,3 @@
-```r
 library(dplyr)
 
 category_popularity_p1 <- p1 %>%
@@ -278,4 +277,4 @@ write.csv(
   here("ket_qua", "bang_3.11_ket_qua_tuong_quan_spearman.csv"),
   row.names = FALSE
 )
-```
+
