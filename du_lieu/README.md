@@ -8,6 +8,6 @@ Bộ dữ liệu được cung cấp công khai tại:
 
 Sau khi tải xuống bộ dữ liệu, hãy đặt tệp Excel vào thư mục sau:
 
-`data/online_retail_II.xlsx`
+`du_lieu/online_retail_II.xlsx`
 
-Tập lệnh tiền xử lý dữ liệu (`01_data_preprocessing.R`) đọc hai trang tính chứa dữ liệu giao dịch và loại bỏ các bản ghi mua hàng không hợp lệ trước khi tiến hành phân tích.
+Tập lệnh tiền xử lý dữ liệu (`01_tien_xu_ly_du_lieu.R`) đọc hai trang tính chứa dữ liệu giao dịch và loại bỏ các bản ghi mua hàng không hợp lệ trước khi tiến hành phân tích.
