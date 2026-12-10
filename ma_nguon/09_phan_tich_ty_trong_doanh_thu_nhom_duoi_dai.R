@@ -154,7 +154,7 @@ table12 <- bind_rows(
     across(everything(), as.character)
   )
 
-cat("\nBẢNG 12. TỶ TRỌNG DOANH THU TỪ NHÓM ĐUÔI DÀI\n\n")
+cat("\nBẢNG 3.10 Số lượng danh mục sản phẩm thuộc nhóm đuôi dài và sự khác biệt về tỷ trọng doanh thu từ nhóm này giữa các cụm khách hàng trong giai đoạn giai đoạn 2\n\n")
 
 table12_print <- as.data.frame(table12)
 
@@ -246,7 +246,7 @@ table13 <- correlation_results %>%
     across(everything(), as.character)
   )
 
-cat("\nBẢNG 13. KẾT QUẢ PHÂN TÍCH TƯƠNG QUAN SPEARMAN\n\n")
+cat("\nBẢNG 3.11  Hệ số tương quan Spearman giữa các chỉ số phân khúc khách hàng trong giai đoạn 1 và tỷ trọng doanh thu từ các danh mục sản phẩm thuộc nhóm đuôi dài trong giai đoạn 2\n\n")
 
 table13_print <- as.data.frame(table13)
 
@@ -268,12 +268,12 @@ print(
 
 write.csv(
   table12,
-  here("ket_qua", "bang_12_ty_trong_doanh_thu_nhom_duoi_dai.csv"),
+  here("ket_qua", "bang_3.10_ty_trong_doanh_thu_nhom_duoi_dai.csv"),
   row.names = FALSE
 )
 
 write.csv(
   table13,
-  here("ket_qua", "bang_13_ket_qua_tuong_quan_spearman.csv"),
+  here("ket_qua", "bang_3.11_ket_qua_tuong_quan_spearman.csv"),
   row.names = FALSE
 )
