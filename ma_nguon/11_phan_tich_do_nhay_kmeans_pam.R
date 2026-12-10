@@ -89,7 +89,7 @@ summarise_clusters <- function(data, method_name) {
     ) %>%
     transmute(
       `Phương pháp phân cụm` = method_name,
-      `Phân khúc` = as.character(Cluster),
+      `Cụm` = as.character(Cluster),
       `Số lượng khách hàng (n%)` = sprintf(
         "%s (%.1f%%)",
         format(
@@ -194,7 +194,7 @@ calculate_ari <- function(cluster_1, cluster_2) {
 }
 
 cluster_labels <- paste0(
-  "Phân khúc ",
+  "Cụm",
   1:4
 )
 
@@ -288,10 +288,10 @@ table_s7 <- data.frame(
     membership_comparison$Cluster_Kmeans,
     membership_comparison$Cluster_PAM
   ),
-  `Cặp phân khúc tương ứng 1` = optimal_matching$`Độ tương đồng Jaccard`[1],
-  `Cặp phân khúc tương ứng 2` = optimal_matching$`Độ tương đồng Jaccard`[2],
-  `Cặp phân khúc tương ứng 3` = optimal_matching$`Độ tương đồng Jaccard`[3],
-  `Cặp phân khúc tương ứng 4` = optimal_matching$`Độ tương đồng Jaccard`[4],
+  `Cặp tương ứng 1` = optimal_matching$`Độ tương đồng Jaccard`[1],
+  `Cặp tương ứng 2` = optimal_matching$`Độ tương đồng Jaccard`[2],
+  `Cặp tương ứng 3` = optimal_matching$`Độ tương đồng Jaccard`[3],
+  `Cặp tương ứng 4` = optimal_matching$`Độ tương đồng Jaccard`[4],
   check.names = FALSE
 ) %>%
   mutate(
