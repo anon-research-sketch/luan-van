@@ -1,3 +1,4 @@
+```r
 library(dplyr)
 library(tidyr)
 library(lubridate)
@@ -377,7 +378,7 @@ cluster_order <- order(
 
 cluster_stability_table <- data.frame(
   Cluster = paste0(
-    "Phân khúc ",
+    "Cụm ",
     seq_along(cluster_order)
   ),
   Mean_Jaccard = round(
@@ -387,7 +388,7 @@ cluster_stability_table <- data.frame(
 )
 
 cat(
-  "\nBảng 3.8 Độ ổn định của phương án phân cụm K-means gồm bốn phân khúc dựa trên chỉ số tương đồng Jaccard trung bình qua phương pháp bootstrap\n\n"
+  "\nBảng 3.8. Độ ổn định của phương án phân cụm K-means gồm bốn cụm dựa trên chỉ số tương đồng Jaccard trung bình qua phương pháp bootstrap\n\n"
 )
 
 names(cluster_stability_table) <- c(
@@ -445,7 +446,7 @@ plot_wcss <- ggplot(
     breaks = k_values
   ) +
   labs(
-    title = "Tổng bình phương khoảng cách trong các phân khúc",
+    title = "Tổng bình phương khoảng cách trong các cụm",
     x = NULL,
     y = NULL
   ) +
@@ -563,8 +564,8 @@ print(combined_figure)
 dev.off()
 
 names(clustering_evaluation_table) <- c(
-  "Số phân khúc (K)",
-  "Tổng bình phương khoảng cách trong phân khúc",
+  "Số cụm (K)",
+  "Tổng bình phương khoảng cách trong cụm",
   "Độ rộng hình bóng trung bình",
   "Chỉ số Calinski-Harabasz",
   "Chỉ số Davies-Bouldin"
@@ -583,3 +584,4 @@ write.csv(
 )
 
 print(combined_figure)
+```
