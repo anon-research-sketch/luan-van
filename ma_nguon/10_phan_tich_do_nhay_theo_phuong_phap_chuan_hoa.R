@@ -363,7 +363,7 @@ print(
 
 write.csv(
   table_s4,
-  here("ket_qua", "bang_pl2.1_so_sanh_dac_diem_phan_khuc_theo_phuong_phap_chuan_hoa.csv"),
+  here("ket_qua", "bang_pl2.1_so_sanh_dac_diem_phan_khuc_Z-score_chuan_hoa_ben_vung.csv"),
   row.names = FALSE
 )
 
@@ -375,12 +375,12 @@ write.csv(
 
 write.csv(
   table_s5,
-  here("ket_qua", "bang_pl2.2_do_tuong_dong_phan_khuc_theo_phuong_phap_chuan_hoa.csv"),
+  here("ket_qua", "bang_pl2.2_do_tuong_dong_phan_khuc_Z-score_chuan_hoa_ben_vung.csv"),
   row.names = FALSE
 )
 
 write.csv(
   as.data.frame(jaccard_matrix),
-  here("ket_qua", "ma_tran_do_tuong_dong_jaccard_giua_cac_phuong_phap_chuan_hoa.csv"),
+  here("ket_qua", "ma_tran_do_tuong_dong_jaccard_Z-score_chuan_hoa_ben_vung.csv"),
   row.names = TRUE
 )
