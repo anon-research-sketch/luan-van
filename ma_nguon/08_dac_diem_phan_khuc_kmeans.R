@@ -109,7 +109,7 @@ cluster_fde_summary <- clustering_data %>%
     )
   )
 
-cat("\nBảng 11. Quy mô và đặc điểm hành vi của các phân khúc khách hàng trong giai đoạn P1\n")
+cat("\nBảng 3.9. Quy mô và đặc điểm hành vi của các phân khúc khách hàng trong giai đoạn 1\n")
 
 print(
   as.data.frame(cluster_fde_summary),
@@ -118,6 +118,6 @@ print(
 
 write.csv(
   cluster_fde_summary,
-  here("ket_qua", "bang_11_dac_diem_phan_khuc_khach_hang.csv"),
+  here("ket_qua", "bang_3.9_dac_diem_phan_khuc_khach_hang.csv"),
   row.names = FALSE
 )
