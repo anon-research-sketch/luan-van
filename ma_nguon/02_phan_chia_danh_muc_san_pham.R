@@ -3,6 +3,7 @@ library(stringr)
 library(purrr)
 library(tidyr)
 library(tibble)
+library(here)
 
 source_data_name <- ""
 
@@ -2775,27 +2776,26 @@ print(stockcode_unmatched, n = Inf)
 cat("\nBảng 4. Số lượng mã sản phẩm theo danh mục\n")
 print(products_by_category, n = Inf)
 
-
 write.csv(
   classification_summary,
-  "ket_qua/tong_hop_phan_loai_san_pham.csv",
+  here("ket_qua", "tong_hop_phan_loai_san_pham.csv"),
   row.names = FALSE
 )
 
 write.csv(
   category_summary,
-  "ket_qua/tong_hop_danh_muc_san_pham.csv",
+  here("ket_qua", "tong_hop_danh_muc_san_pham.csv"),
   row.names = FALSE
 )
 
 write.csv(
   products_by_category,
-  "ket_qua/bang_4_so_luong_ma_san_pham_theo_danh_muc.csv",
+  here("ket_qua", "bang_4_so_luong_ma_san_pham_theo_danh_muc.csv"),
   row.names = FALSE
 )
 
 write.csv(
   data_clean,
-  "ket_qua/du_lieu_sau_lam_sach.csv",
+  here("ket_qua", "du_lieu_sau_lam_sach.csv"),
   row.names = FALSE
 )
