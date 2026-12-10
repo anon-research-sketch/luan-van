@@ -64,11 +64,11 @@ customer_metrics$Diversity_residual <- NA_real_
 
 idx <- analysis_data$.original_row
 
-customer_metricslogFrequency[idx]<-analysisdatalog_Frequency
+customer_metrics$log_Frequency[idx] <- analysis_data$log_Frequency
 
-customer_metricsDiversitypredicted[idx]<-analysisdataDiversity_predicted
+customer_metrics$Diversity_predicted[idx] <- analysis_data$Diversity_predicted
 
-customer_metricsDiversityresidual[idx]<-analysisdataDiversity_residual
+customer_metrics$Diversity_residual[idx] <- analysis_data$Diversity_residual
 
 coefficients_table <- coef(model_summary)
 
