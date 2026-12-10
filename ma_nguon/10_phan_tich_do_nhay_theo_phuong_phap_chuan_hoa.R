@@ -90,7 +90,7 @@ run_clustering <- function(scaling_method) {
     mutate(
       Cluster = factor(
         New_Cluster,
-        levels = paste0("Phân khúc ", 1:4)
+        levels = paste0("Cụm", 1:4)
       )
     ) %>%
     select(-New_Cluster)
@@ -134,7 +134,7 @@ format_cluster_summary <- function(data, scaling_method) {
   data %>%
     transmute(
       `Phương pháp chuẩn hóa` = scaling_method,
-      `Phân khúc` = as.character(Cluster),
+      `Cụm` = as.character(Cluster),
       `Số lượng khách hàng (n%)` = sprintf(
         "%s (%.1f%%)",
         format(
@@ -249,7 +249,7 @@ membership_comparison <- zscore_membership %>%
   )
 
 cluster_labels <- paste0(
-  "Phân khúc ",
+  "Cụm",
   1:4
 )
 
@@ -341,10 +341,10 @@ table_s5 <- data.frame(
     membership_comparison$Cluster_Zscore,
     membership_comparison$Cluster_Robust
   ),
-  `Cặp phân khúc tương ứng 1` = matched_jaccard[1],
-  `Cặp phân khúc tương ứng 2` = matched_jaccard[2],
-  `Cặp phân khúc tương ứng 3` = matched_jaccard[3],
-  `Cặp phân khúc tương ứng 4` = matched_jaccard[4],
+  `Cặp tương ứng 1` = matched_jaccard[1],
+  `Cặp tương ứng 2` = matched_jaccard[2],
+  `Cặp tương ứng 3` = matched_jaccard[3],
+  `Cặp tương ứng 4` = matched_jaccard[4],
   check.names = FALSE
 ) %>%
   mutate(
