@@ -1,4 +1,3 @@
-```r
 library(dplyr)
 library(tidyr)
 library(lubridate)
@@ -584,4 +583,3 @@ write.csv(
 )
 
 print(combined_figure)
-```
