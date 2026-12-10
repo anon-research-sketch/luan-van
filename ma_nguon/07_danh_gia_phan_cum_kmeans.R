@@ -542,7 +542,7 @@ combined_figure <- (
   )
 
 ggsave(
-  filename = "figures/Hinh_2.svg",
+  filename = here("hinh_ve", "Hinh_2.svg"),
   plot = combined_figure,
   width = 12,
   height = 5,
