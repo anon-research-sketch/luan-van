@@ -43,13 +43,13 @@ behavioral_indicator_correlations <- tibble(
     )
   )
 
-cat("\nBảng 7. Hệ số tương quan Pearson và Spearman giữa các thước đo hành vi\n")
+cat("\nBảng 3.5 Hệ số tương quan Pearson và Spearman giữa các thước đo hành vi\n")
 
 print(behavioral_indicator_correlations, n = Inf)
 
 write.csv(
   behavioral_indicator_correlations,
-  here("ket_qua", "bang_7_he_so_tuong_quan_cac_thuoc_do_hanh_vi.csv"),
+  here("ket_qua", "bang_3.5_he_so_tuong_quan_cac_thuoc_do_hanh_vi.csv"),
   row.names = FALSE
 )
 
