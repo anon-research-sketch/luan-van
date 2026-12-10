@@ -1,3 +1,4 @@
+```r
 library(dplyr)
 library(cluster)
 
@@ -261,20 +262,24 @@ best_matching <- permutations[
   which.max(matching_scores),
 ]
 
-optimal_matching <- data.frame(
-  `Cụm K-means` = cluster_labels,
-  `Cụm PAM tương ứng` = cluster_labels[best_matching],
-  `Độ tương đồng Jaccard` = jaccard_matrix[
-    cbind(1:4, best_matching)
+# Lấy riêng các giá trị Jaccard đã ghép cặp tối ưu
+matched_jaccard <- as.numeric(
+  jaccard_matrix[
+    cbind(
+      1:4,
+      as.integer(best_matching)
+    )
   ]
 )
 
-cat("\nKết quả ghép cặp cụm tối ưu:\n")
-
-optimal_matching$`Độ tương đồng Jaccard` <- round(
-  optimal_matching$`Độ tương đồng Jaccard`,
-  3
+optimal_matching <- data.frame(
+  `Cụm K-means` = cluster_labels,
+  `Cụm PAM tương ứng` = cluster_labels[best_matching],
+  `Độ tương đồng Jaccard` = matched_jaccard,
+  check.names = FALSE
 )
+
+cat("\nKết quả ghép cặp cụm tối ưu:\n")
 
 print(
   optimal_matching,
@@ -287,16 +292,16 @@ table_s7 <- data.frame(
     membership_comparison$Cluster_Kmeans,
     membership_comparison$Cluster_PAM
   ),
-  `Cặp tương ứng 1` = optimal_matching$`Độ tương đồng Jaccard`[1],
-  `Cặp tương ứng 2` = optimal_matching$`Độ tương đồng Jaccard`[2],
-  `Cặp tương ứng 3` = optimal_matching$`Độ tương đồng Jaccard`[3],
-  `Cặp tương ứng 4` = optimal_matching$`Độ tương đồng Jaccard`[4],
+  `Cặp tương ứng 1` = matched_jaccard[1],
+  `Cặp tương ứng 2` = matched_jaccard[2],
+  `Cặp tương ứng 3` = matched_jaccard[3],
+  `Cặp tương ứng 4` = matched_jaccard[4],
   check.names = FALSE
 ) %>%
   mutate(
     across(
       -`Phương pháp so sánh`,
-      ~ round(.x, 3)
+      ~ round(as.numeric(.x), 3)
     )
   )
 
@@ -330,3 +335,4 @@ write.csv(
   here("ket_qua", "ma_tran_do_tuong_dong_jaccard_kmeans_pam.csv"),
   row.names = TRUE
 )
+```
