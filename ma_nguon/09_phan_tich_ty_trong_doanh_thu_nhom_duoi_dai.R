@@ -138,7 +138,7 @@ table12 <- tibble(
 
 dunn_table <- dunn_result %>%
   transmute(
-    Statistic = paste0("Cụm", Comparison),
+    Statistic = Comparison,
     Result = paste0(
       sprintf("%.3f", Z),
       "; ",
