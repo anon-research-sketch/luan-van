@@ -185,6 +185,8 @@ supplementary_analysis_summary <- bind_rows(
   pielou_evenness_summary
 )
 
+diversity_entropy_analysis <- supplementary_analysis_summary
+
 cat("\nBảng 3.7 Tổng hợp các phân tích bổ sung về độ đa dạng danh mục sản phẩm, entropy hành vi và chỉ số đồng đều Pielou\n\n")
 
 print(
@@ -192,7 +194,6 @@ print(
   row.names = FALSE,
   right = FALSE
 )
-
 
 write.csv(
   diversity_entropy_analysis,
