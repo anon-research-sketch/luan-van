@@ -1,4 +1,3 @@
-```r
 library(dplyr)
 
 set.seed(123)
@@ -127,4 +126,3 @@ write.csv(
   ),
   row.names = FALSE
 )
-```
