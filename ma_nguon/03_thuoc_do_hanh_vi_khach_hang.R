@@ -212,17 +212,17 @@ behavioral_indicator_distributions <- (
 behavioral_indicator_distributions
 
 ggsave(
-  filename = "Hinh_1.svg",
-  plot = behavioral_indicator_distributions,
-  width = 20,
-  height = 7,
+  filename = here("hinh_ve", "Hinh_2.svg"),
+  plot = combined_figure,
+  width = 12,
+  height = 5,
   units = "in",
-  device = svglite::svglite,
+  device = svglite,
   bg = "white"
 )
 
 png(
-  filename = here("hinh_ve", "Hinh_1.png"),
+  filename = here("hinh_ve", "Hinh_2.png"),
   width = 1800,
   height = 1200,
   res = 300
