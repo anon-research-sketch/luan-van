@@ -47,7 +47,7 @@ prepare_membership <- function(cluster_labels) {
     ) %>%
     arrange(desc(Mean_Log_Frequency)) %>%
     mutate(
-      New_Cluster = paste0("Phân khúc ", row_number())
+      New_Cluster = paste0("Cụm ", row_number())
     )
 
   model_membership %>%
@@ -59,7 +59,7 @@ prepare_membership <- function(cluster_labels) {
     mutate(
       Cluster = factor(
         New_Cluster,
-        levels = paste0("Phân khúc ", 1:4)
+        levels = paste0("Cụm ", 1:4)
       )
     ) %>%
     select(-New_Cluster)
@@ -129,7 +129,7 @@ table_s6 <- bind_rows(
   )
 )
 
-cat("\nBảng Pl2.3 So sánh đặc điểm các phân khúc giữa phương pháp K-means và PAM\n")
+cat("\nBảng PL2.3 So sánh đặc điểm các cụm giữa phương pháp K-means và PAM\n")
 
 print(
   as.data.frame(table_s6),
@@ -194,7 +194,7 @@ calculate_ari <- function(cluster_1, cluster_2) {
 }
 
 cluster_labels <- paste0(
-  "Cụm",
+  "Cụm ",
   1:4
 )
 
@@ -262,14 +262,14 @@ best_matching <- permutations[
 ]
 
 optimal_matching <- data.frame(
-  `Phân khúc K-means` = cluster_labels,
-  `Phân khúc PAM tương ứng` = cluster_labels[best_matching],
+  `Cụm K-means` = cluster_labels,
+  `Cụm PAM tương ứng` = cluster_labels[best_matching],
   `Độ tương đồng Jaccard` = jaccard_matrix[
     cbind(1:4, best_matching)
   ]
 )
 
-cat("\nKết quả ghép cặp phân khúc tối ưu:\n")
+cat("\nKết quả ghép cặp cụm tối ưu:\n")
 
 print(
   optimal_matching %>%
@@ -301,7 +301,7 @@ table_s7 <- data.frame(
     )
   )
 
-cat("\nBảng PL2.4 Mức độ tương đồng trong phân bổ khách hàng vào các phân khúc giữa phương pháp K-means và PAM\n")
+cat("\nBảng PL2.4 Mức độ tương đồng trong phân bổ khách hàng vào các cụm giữa phương pháp K-means và PAM\n")
 
 print(
   as.data.frame(table_s7),
