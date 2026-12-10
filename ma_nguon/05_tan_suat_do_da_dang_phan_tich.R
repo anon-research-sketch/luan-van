@@ -145,3 +145,8 @@ cat("\nBảng 8. Kết quả so sánh mô hình và ước lượng mô hình h�
 
 print(model_comparison_and_estimation, row.names = FALSE, right = FALSE)
 
+write.csv(
+  model_comparison_and_estimation,
+  "ket_qua/bang_8_phan_tich_tan_suat_do_da_dang.csv",
+  row.names = FALSE
+)
