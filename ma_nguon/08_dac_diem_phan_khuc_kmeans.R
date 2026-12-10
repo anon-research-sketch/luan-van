@@ -1,3 +1,4 @@
+```r
 library(dplyr)
 
 set.seed(123)
@@ -55,7 +56,7 @@ cluster_order <- clustering_data %>%
   ) %>%
   arrange(desc(Mean_Log_Frequency)) %>%
   mutate(
-    New_Cluster = paste0("Phân khúc ", row_number())
+    New_Cluster = paste0("Cụm ", row_number())
   )
 
 clustering_data <- clustering_data %>%
@@ -67,7 +68,7 @@ clustering_data <- clustering_data %>%
   mutate(
     Cluster = factor(
       New_Cluster,
-      levels = paste0("Cụm", 1:4)
+      levels = paste0("Cụm ", 1:4)
     )
   ) %>%
   select(-New_Cluster)
@@ -109,7 +110,9 @@ cluster_fde_summary <- clustering_data %>%
     )
   )
 
-cat("\nBảng 3.9. Quy mô và đặc điểm hành vi của các phân khúc khách hàng trong giai đoạn 1\n")
+cat(
+  "\nBảng 3.9. Quy mô và đặc điểm hành vi phân khúc khách hàng trong giai đoạn 1\n"
+)
 
 print(
   as.data.frame(cluster_fde_summary),
@@ -118,6 +121,10 @@ print(
 
 write.csv(
   cluster_fde_summary,
-  here("ket_qua", "bang_3.9_dac_diem_phan_khuc_khach_hang.csv"),
+  here(
+    "ket_qua",
+    "bang_3.9_dac_diem_phan_khuc_khach_hang.csv"
+  ),
   row.names = FALSE
 )
+```
