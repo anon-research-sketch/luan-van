@@ -81,7 +81,7 @@ luan-van/
 
 - **`du_lieu/`** — Chứa dữ liệu nghiên cứu và hướng dẫn tải xuống, chuẩn bị dữ liệu.
 - **`ma_nguon/`** — Chứa các mã R được sử dụng để tái thực hiện các phân tích thực nghiệm.
-- **`hinh_ve/`** — Chứa các hình và biểu đồ được tạo ra từ quy trình phân tích.
+- **`hinh_ve/`** — Chứa các biểu đồ được tạo ra từ quy trình phân tích.
 - **`ket_qua/`** — Chứa các bảng và kết quả số liệu được tạo ra từ quy trình phân tích.
 
 ## Dữ liệu
