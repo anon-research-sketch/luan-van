@@ -1,4 +1,3 @@
-```r
 library(dplyr)
 library(cluster)
 
@@ -335,4 +334,3 @@ write.csv(
   here("ket_qua", "ma_tran_do_tuong_dong_jaccard_kmeans_pam.csv"),
   row.names = TRUE
 )
-```
