@@ -354,7 +354,7 @@ table_s5 <- data.frame(
     )
   )
 
-cat("\nBảng PL2.2 Mức độ tương đồng trong phân bổ khách hàng vào các cụm giữa phương pháp Z-score và chuẩn hóa bền vững\n")
+cat("\nBảng PL2.2 Mức độ tương đồng về phân cụm khách hàng giữa phương pháp chuẩn hóa Z-score và chuẩn hóa bền vững\n")
 
 print(
   as.data.frame(table_s5),
