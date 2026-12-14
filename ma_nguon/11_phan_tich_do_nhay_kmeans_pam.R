@@ -261,7 +261,6 @@ best_matching <- permutations[
   which.max(matching_scores),
 ]
 
-# Lấy riêng các giá trị Jaccard đã ghép cặp tối ưu
 matched_jaccard <- as.numeric(
   jaccard_matrix[
     cbind(
@@ -304,7 +303,7 @@ table_s7 <- data.frame(
     )
   )
 
-cat("\nBảng PL2.4 Mức độ tương đồng trong phân bổ khách hàng vào các cụm giữa phương pháp K-means và PAM\n")
+cat("\nBảng PL2.4 Mức độ tương đồng về phân cụm khách hàng giữa phương pháp K-means và PAM\n")
 
 print(
   as.data.frame(table_s7),
