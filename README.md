@@ -36,7 +36,7 @@ Phương án phân cụm K-means gồm bốn phân khúc được đánh giá th
 - chỉ số Davies–Bouldin
 - đánh giá độ ổn định phân cụm dựa trên 500 lần lấy mẫu bootstrap và độ tương đồng Jaccard trung bình
 
-Phân tích mô tả và phân tích tương quan giữa các thước đo hành vi được thực hiện trước tiên trên toàn bộ tập dữ liệu khách hàng nhằm xem xét phân phối của các biến hành vi và mối quan hệ giữa chúng. Sau đó, các phân khúc khách hàng được xây dựng dựa trên hành vi mua hàng trong **giai đoạn 1**, trong khi tỷ trọng doanh thu nhóm đuôi dài ở giai đoạn tiếp theo được xem xét trong **giai đoạn 2**. Việc tách biệt hai giai đoạn theo thời gian cho phép nghiên cứu xem xét mối liên hệ giữa các kiểu xây dựng danh mục sản phẩm của khách hàng và đóng góp doanh thu tiếp theo từ các danh mục sản phẩm thuộc nhóm đuôi dài.
+Phân tích mô tả và phân tích tương quan giữa các thước đo hành vi được thực hiện trước tiên trên toàn bộ tập dữ liệu khách hàng nhằm xem xét phân phối của các biến hành vi và mối quan hệ giữa chúng. Tiếp theo, nghiên cứu phân chia dữ liệu thành hai giai đoạn theo thời gian. **Giai đoạn 1** kéo dài từ ngày 01/12/2009 đến ngày 30/11/2010, được sử dụng để xây dựng các chỉ số hành vi và phân cụm khách hàng. **Giai đoạn 2** kéo dài từ ngày 01/12/2010 đến ngày 09/12/2011, được sử dụng để xem xét tỷ trọng doanh thu nhóm đuôi dài ở giai đoạn tiếp theo giữa các cụm khách hàng được hình thành. Việc tách biệt hai giai đoạn theo thời gian cho phép nghiên cứu xem xét mối liên hệ giữa các kiểu xây dựng danh mục sản phẩm của khách hàng trong giai đoạn 1 và đóng góp doanh thu tiếp theo từ các danh mục sản phẩm thuộc nhóm đuôi dài trong giai đoạn 2.
 
 ## Các phân tích độ nhạy bổ sung
 
