@@ -148,7 +148,7 @@ Các mã R riêng lẻ cũng có thể được thực thi độc lập khi cầ
 
 Việc chạy toàn bộ quy trình phân tích sẽ tự động tạo ra các kết quả sau:
 
-- **Hình và biểu đồ** được lưu trong thư mục `hinh_ve/`.
+- **Biểu đồ** được lưu trong thư mục `hinh_ve/`.
 - **Các bảng và kết quả số liệu** được lưu trong thư mục `ket_qua/`.
 
 Các kết quả đầu ra này được tạo tự động bởi những mã R tương ứng trong quy trình phân tích.
